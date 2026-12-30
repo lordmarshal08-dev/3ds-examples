@@ -1,0 +1,15 @@
+name: Build 3DSX
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Textured Cube
+        run: make -C graphics/gpu/textured_cube
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-3dsx
+          path: graphics/gpu/textured_cube/textured_cube.3dsx
